@@ -11,11 +11,10 @@
 <main>
   <a class="back-link" href="../">&larr; HearPDF</a>
   <h1>HearPDF – Privacy Policy</h1>
-  <p class="updated">Last updated: 7 August 2026</p>
+  <p class="updated">Last updated: 9 December 2026</p>
 
   <p>This policy describes how HearPDF (the "app") handles user data in the
-  version published on Google Play (package <code>app.hearpdf.reader</code>).
-  It is not legal advice.</p>
+  Android version distributed through Google Play (package <code>app.hearpdf.reader</code>).</p>
 
   <h2>Data controller</h2>
   <p>Francesco Claudio Mazza<br>
@@ -23,14 +22,14 @@
 
   <h2>What HearPDF does</h2>
   <p>HearPDF is a PDF reader that reads a document's text aloud in sync with
-  the page being viewed, using the device's native text-to-speech. In this
-  release, the app works entirely locally:</p>
+  the page being viewed, using the Android text-to-speech engine. HearPDF
+  imports and extracts text from PDFs on the device.</p>
   <ul>
     <li><strong>No account.</strong> No registration, login, or user profile is required or available.</li>
-    <li><strong>No network access.</strong> The app does not request the Android INTERNET permission and does not send any content — PDFs, extracted text, or otherwise — to any server. All processing (PDF reading, text extraction, speech synthesis) happens on the device.</li>
+    <li><strong>No direct network access.</strong> HearPDF does not request Android's INTERNET permission or upload PDF files or extracted text to a HearPDF server. See below for how your Android speech engine handles text during playback.</li>
     <li><strong>No advertising.</strong></li>
     <li><strong>No analytics or tracking.</strong> The app does not include third-party SDKs for usage analytics, advertising, or crash reporting.</li>
-    <li><strong>No remote OCR.</strong> Text recognition (OCR) for scanned PDFs is not available in this release; no document processing is performed remotely.</li>
+    <li><strong>No OCR.</strong> The Play release cannot recognize text in image-only scanned PDFs.</li>
     <li><strong>No in-app purchases.</strong> Google Play Billing is disabled in this release.</li>
   </ul>
 
@@ -41,10 +40,9 @@
     <li>Text extracted from PDFs for reading aloud.</li>
     <li>Reading state (current page, position, speed, voice preference) and the library of imported documents.</li>
   </ul>
-  <p>This data stays in the app's local, private storage and is never
-  transmitted to HearPDF, its developer, or any third party. Users can
-  delete it at any time by removing individual documents from the app or by
-  uninstalling the app. Android's automatic backup
+  <p>HearPDF stores this data in the app's local, private storage. You can
+  remove individual documents from the app or uninstall the app to delete
+  its local data. Android's automatic backup
   (<code>allowBackup</code>) is disabled for this app, so this data is not
   included in the user's Google account cloud backup.</p>
 
@@ -55,14 +53,21 @@
   policies, not by HearPDF; see
   <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
 
-  <h2>Sharing data with third parties</h2>
-  <p>None. The app does not share user data with third parties because it
-  does not transmit any data outside the device.</p>
+  <h2>Android text-to-speech</h2>
+  <p>When you start playback, HearPDF passes the text to be spoken to the
+  text-to-speech engine configured on your device. A voice that works
+  offline synthesizes speech on your device. If the engine uses an online
+  voice, the engine may send the text being spoken to its provider to
+  generate the audio. The engine provider's privacy policy applies to
+  that processing. You can manage the engine and its voices in Android's
+  text-to-speech settings.</p>
 
-  <h2>Android permissions required</h2>
-  <p>None. The build published on Google Play does not request the
-  INTERNET permission or any other special permission: the app works
-  entirely locally.</p>
+  <h2>Android permissions</h2>
+  <ul>
+    <li><strong>Media playback foreground service.</strong> Lets audio continue when you leave HearPDF or lock the screen after starting playback.</li>
+    <li><strong>Wake lock.</strong> Keeps the device awake as needed while reading aloud.</li>
+    <li><strong>Notifications.</strong> On Android 13 and later, HearPDF can request permission to show playback controls in a notification.</li>
+  </ul>
 
   <h2>Data retention and deletion</h2>
   <p>Data remains on the device until the user deletes it (removing a
